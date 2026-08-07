@@ -1,0 +1,828 @@
+/* ==========================================================
+   FEATURED DESSERTS
+========================================================== */
+
+.featured{
+
+    position:relative;
+    overflow:hidden;
+
+    padding:140px clamp(24px,6vw,80px);
+
+    background:
+    linear-gradient(
+        180deg,
+        #fffdfb 0%,
+        #fff9f4 100%
+    );
+
+}
+
+
+
+/* ==========================================================
+   BACKGROUND
+========================================================== */
+
+.featured::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-220px;
+    right:-180px;
+
+    width:520px;
+    height:520px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,222,182,.22),
+
+        transparent 72%
+
+    );
+
+    filter:blur(60px);
+
+    z-index:0;
+
+}
+
+
+
+.featured::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:-150px;
+    bottom:-150px;
+
+    width:380px;
+    height:380px;
+
+    border-radius:50%;
+
+    background:
+
+    radial-gradient(
+
+        circle,
+
+        rgba(255,236,210,.18),
+
+        transparent 72%
+
+    );
+
+    filter:blur(55px);
+
+}
+
+
+
+/* ==========================================================
+   SECTION HEADER
+========================================================== */
+
+.section-tag{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+
+    color:var(--primary);
+
+    letter-spacing:5px;
+
+    font-size:.82rem;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+}
+
+
+
+.featured h2{
+
+    position:relative;
+
+    z-index:2;
+
+    margin-top:18px;
+    margin-bottom:70px;
+
+    text-align:center;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:clamp(3rem,5vw,4.5rem);
+
+    color:var(--dark);
+
+    line-height:1;
+
+}
+
+
+
+.featured h2::after{
+
+    content:"";
+
+    display:block;
+
+    width:90px;
+
+    height:3px;
+
+    margin:24px auto 0;
+
+    border-radius:50px;
+
+    background:var(--primary);
+
+}
+
+
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.dessert-grid{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:1250px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:34px;
+
+}
+
+
+
+/* Keep 3+2 desktop layout */
+
+.dessert-card:nth-child(4){
+
+    grid-column:1;
+
+}
+
+
+
+.dessert-card:nth-child(5){
+
+    grid-column:2;
+
+}
+/* ==========================================================
+   DESSERT CARDS
+========================================================== */
+
+.dessert-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.88);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.75);
+
+    border-radius:30px;
+
+    padding:34px 28px;
+
+    text-align:center;
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease,
+        border-color .45s ease;
+
+    box-shadow:
+        0 18px 40px rgba(0,0,0,.06);
+
+}
+
+
+
+/* soft top glow */
+
+.dessert-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-120px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:240px;
+    height:240px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,232,199,.55),
+        transparent 72%
+    );
+
+    opacity:0;
+
+    transition:.45s;
+
+}
+
+
+
+/* decorative highlight */
+
+.dessert-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    border:1px solid rgba(255,255,255,.45);
+
+    pointer-events:none;
+
+}
+
+
+
+/* hover */
+
+.dessert-card:hover{
+
+    transform:translateY(-12px);
+
+    border-color:rgba(165,31,45,.12);
+
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.10);
+
+}
+
+
+
+.dessert-card:hover::before{
+
+    opacity:1;
+
+}
+
+
+
+/* ==========================================================
+   IMAGE
+========================================================== */
+
+.image-box{
+
+    position:relative;
+
+    width:230px;
+    height:230px;
+
+    margin:0 auto;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50%;
+
+    background:
+    linear-gradient(
+        180deg,
+        #fff,
+        #f7efe7
+    );
+
+    box-shadow:
+        inset 0 8px 20px rgba(255,255,255,.8),
+        0 18px 40px rgba(0,0,0,.08);
+
+}
+
+
+
+/* warm glow */
+
+.image-glow{
+
+    position:absolute;
+
+    width:160px;
+    height:160px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,224,176,.65),
+        transparent 72%
+    );
+
+    filter:blur(20px);
+
+    transition:.45s;
+
+}
+
+
+
+.image-box img{
+
+    position:relative;
+
+    width:78%;
+
+    z-index:2;
+
+    object-fit:contain;
+
+    transition:
+        transform .45s ease,
+        filter .45s ease;
+
+    filter:
+        drop-shadow(
+            0 20px 28px rgba(0,0,0,.14)
+        );
+
+}
+
+
+
+.dessert-card:hover .image-box img{
+
+    transform:
+        scale(1.08)
+        rotate(-2deg);
+
+}
+
+
+
+.dessert-card:hover .image-glow{
+
+    transform:scale(1.2);
+
+}
+
+
+
+/* ==========================================================
+   TEXT
+========================================================== */
+
+.dessert-card h3{
+
+    margin-top:32px;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:1.8rem;
+
+    color:var(--dark);
+
+}
+
+
+
+.dessert-card p{
+
+    margin-top:12px;
+
+    color:#757575;
+
+    line-height:1.8;
+
+    min-height:56px;
+
+}
+
+
+
+/* ==========================================================
+   CTA
+========================================================== */
+
+.dessert-card span{
+
+    display:inline-flex;
+
+    align-items:center;
+    gap:10px;
+
+    margin-top:24px;
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+
+
+.dessert-card span:hover{
+
+    gap:16px;
+
+}
+/* ==========================================================
+   MENU POPUP
+========================================================== */
+
+.menu-overlay{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:24px;
+
+    background:rgba(15,12,10,.45);
+    backdrop-filter:blur(10px);
+
+    z-index:9999;
+
+}
+
+
+
+.menu-popup{
+
+    width:min(560px,100%);
+
+    background:#fff;
+
+    border-radius:32px;
+
+    padding:35px;
+
+    position:relative;
+
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.18);
+
+    
+
+}
+
+
+
+
+
+
+
+.close-menu{
+
+    position:absolute;
+
+    top:18px;
+    right:18px;
+
+    width:42px;
+    height:42px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#f6f0ea;
+
+    color:#555;
+
+    font-size:1.2rem;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+
+
+.close-menu:hover{
+
+    background:var(--primary);
+
+    color:#fff;
+
+    transform:rotate(90deg);
+
+}
+
+
+
+.menu-popup h2{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:2.6rem;
+
+    text-align:center;
+
+    margin-bottom:8px;
+
+}
+
+
+
+.menu-popup-subtitle{
+
+    text-align:center;
+
+    color:#777;
+
+    margin-bottom:30px;
+
+}
+
+
+
+/* ==========================================================
+   MENU ITEMS
+========================================================== */
+
+.menu-items{
+
+    max-height:320px;
+
+    overflow-y:auto;
+
+    padding-right:6px;
+
+}
+
+
+
+.menu-item{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:16px 4px;
+
+    border-bottom:1px solid rgba(0,0,0,.06);
+
+}
+
+
+
+.menu-item:last-child{
+
+    border-bottom:none;
+
+}
+
+
+
+.menu-item span:first-child{
+
+    color:#444;
+
+}
+
+
+
+.menu-item span:last-child{
+
+    color:var(--primary);
+
+    font-weight:700;
+
+}
+
+
+
+.menu-items::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+
+
+.menu-items::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:50px;
+
+}
+
+
+
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media(max-width:992px){
+
+    .featured{
+
+        padding:110px 40px;
+
+    }
+
+    .dessert-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:28px;
+
+    }
+
+    .dessert-card:nth-child(4),
+    .dessert-card:nth-child(5){
+
+        grid-column:auto;
+
+    }
+
+    .image-box{
+
+        width:200px;
+        height:200px;
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:768px){
+
+    .featured{
+
+        padding:90px 20px;
+
+    }
+
+    .featured h2{
+
+        margin-bottom:45px;
+
+    }
+
+    .dessert-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:16px;
+
+    }
+
+    .dessert-card{
+
+        padding:18px 12px;
+
+        border-radius:22px;
+
+    }
+
+    .image-box{
+
+        width:95px;
+        height:95px;
+
+    }
+
+    .image-glow{
+
+        width:70px;
+        height:70px;
+
+    }
+
+    .dessert-card h3{
+
+        margin-top:16px;
+
+        font-size:.95rem;
+
+    }
+
+    .dessert-card p{
+
+        display:none;
+
+    }
+
+    .dessert-card span{
+
+        margin-top:12px;
+
+        font-size:.75rem;
+
+    }
+
+    .menu-overlay{
+
+        align-items:flex-end;
+
+        padding:0;
+
+    }
+
+    .menu-popup{
+
+        width:100%;
+
+        max-height:85vh;
+
+        border-radius:28px 28px 0 0;
+
+        overflow:hidden;
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   SMALL PHONES
+========================================================== */
+
+@media(max-width:420px){
+
+    .dessert-grid{
+
+        gap:12px;
+
+    }
+
+    .dessert-card{
+
+        padding:12px 8px;
+
+    }
+
+    .image-box{
+
+        width:80px;
+        height:80px;
+
+    }
+
+    .dessert-card h3{
+
+        font-size:.82rem;
+
+    }
+
+}
