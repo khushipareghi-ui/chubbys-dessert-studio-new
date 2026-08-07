@@ -1,0 +1,829 @@
+/* ==========================================================
+   HERO SECTION
+========================================================== */
+
+.hero{
+    position:relative;
+    overflow:hidden;
+
+    min-height:90vh;
+
+    max-width:1400px;
+    margin:0 auto;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+
+    gap:60px;
+
+    padding:
+     120px
+    clamp(24px,6vw,80px)
+    90px;
+}   
+
+
+/* ==========================================================
+   BACKGROUND
+========================================================== */
+
+.hero-bg-glow{
+
+    position:absolute;
+
+    width:700px;
+    height:700px;
+
+    right:-220px;
+    top:-180px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,214,168,.22),
+        transparent 72%
+    );
+
+    filter:blur(70px);
+
+    pointer-events:none;
+
+    z-index:-3;
+
+}
+
+
+
+.hero-bg-circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    pointer-events:none;
+
+}
+
+
+
+.hero-bg-circle.one{
+
+    width:120px;
+    height:120px;
+
+    left:8%;
+    top:18%;
+
+    background:rgba(255,255,255,.35);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.45);
+
+}
+
+
+
+.hero-bg-circle.two{
+
+    width:65px;
+    height:65px;
+
+    right:16%;
+    bottom:15%;
+
+    background:rgba(255,245,230,.45);
+
+}
+
+
+
+/* ==========================================================
+   LEFT SIDE
+========================================================== */
+
+.hero-left{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+
+
+.hero-tag{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    margin-bottom:24px;
+
+    letter-spacing:4px;
+
+    font-size:.85rem;
+
+    font-weight:600;
+
+    color:var(--primary);
+
+    text-transform:uppercase;
+
+}
+
+
+
+.hero-tag::before{
+
+    content:"";
+
+    width:45px;
+
+    height:2px;
+
+    background:var(--primary);
+
+}
+
+
+
+.hero h1{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-weight:700;
+
+    font-size:clamp(4rem,7vw,6.8rem);
+
+    line-height:.92;
+
+    letter-spacing:-2px;
+
+    color:var(--dark);
+
+    margin:0;
+
+}
+
+
+
+.hero-description{
+
+    margin-top:36px;
+
+    max-width:560px;
+
+    font-size:1.08rem;
+
+    line-height:1.95;
+
+    color:#666;
+
+}
+
+
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.hero-buttons{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-top:45px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.primary{
+
+    padding:18px 36px;
+
+    border:none;
+
+    border-radius:999px;
+
+    background:var(--primary);
+
+    color:#fff;
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:
+        transform .35s,
+        box-shadow .35s,
+        background .35s;
+
+    box-shadow:
+        0 15px 35px rgba(165,31,45,.22);
+
+}
+
+
+
+.primary:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 22px 45px rgba(165,31,45,.30);
+
+}
+
+
+
+.secondary{
+
+    padding:18px 36px;
+
+    border-radius:999px;
+
+    background:white;
+
+    border:1px solid rgba(0,0,0,.08);
+
+    color:var(--dark);
+
+    font-size:.95rem;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.35s;
+
+}
+
+
+
+.secondary:hover{
+
+    background:#fff6f3;
+
+    transform:translateY(-4px);
+
+    border-color:rgba(165,31,45,.15);
+
+}
+/* ==========================================================
+   RIGHT SIDE
+========================================================== */
+
+.hero-right{
+    position:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    min-height:650px;
+}
+
+
+/* ==========================================================
+   SPOTLIGHT
+========================================================== */
+
+.spotlight{
+
+    position:absolute;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,219,167,.65) 0%,
+        rgba(255,229,193,.35) 45%,
+        transparent 72%
+    );
+
+    filter:blur(55px);
+
+    z-index:1;
+
+    animation:spotlightPulse 7s ease-in-out infinite;
+
+}
+
+
+/* ==========================================================
+   DESSERT STAGE
+========================================================== */
+
+.dessert-stage{
+
+    position:relative;
+
+    width:520px;
+    height:520px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:2;
+
+}
+
+
+
+/* ==========================================================
+   COOKIE
+========================================================== */
+
+.dessert{
+
+    position:relative;
+
+    width:390px;
+    aspect-ratio:1;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+
+/* Soft glow behind cookie */
+
+.dessert::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:18%;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,233,195,.70),
+        transparent 72%
+    );
+
+    filter:blur(28px);
+
+    z-index:-2;
+
+}
+
+
+/* Floating ring */
+
+.dessert::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:88%;
+    height:88%;
+
+    border-radius:50%;
+
+    border:1px solid rgba(255,255,255,.28);
+
+    z-index:-1;
+
+}
+
+
+
+/* ==========================================================
+   COOKIE IMAGE
+========================================================== */
+
+.hero-cookie{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+
+    user-select:none;
+    pointer-events:none;
+
+    animation:
+        cookieFloat 5s ease-in-out infinite;
+
+    filter:
+        drop-shadow(0 18px 28px rgba(0,0,0,.12))
+        drop-shadow(0 38px 70px rgba(88,56,22,.18));
+
+    transition:
+        transform .45s ease,
+        filter .45s ease;
+
+}
+
+
+
+/* Hover */
+
+.hero-right:hover .hero-cookie{
+
+    transform:
+        scale(1.04)
+        rotate(-3deg);
+
+    filter:
+        drop-shadow(0 28px 42px rgba(0,0,0,.18))
+        drop-shadow(0 55px 85px rgba(88,56,22,.25));
+
+}
+
+
+
+/* ==========================================================
+   FLOATING ANIMATION
+========================================================== */
+
+@keyframes cookieFloat{
+
+    0%{
+
+        transform:
+            translateY(0px)
+            rotate(-1deg);
+
+    }
+
+    25%{
+
+        transform:
+            translateY(-10px)
+            rotate(1deg);
+
+    }
+
+    50%{
+
+        transform:
+            translateY(-22px)
+            rotate(-1deg);
+
+    }
+
+    75%{
+
+        transform:
+            translateY(-10px)
+            rotate(.8deg);
+
+    }
+
+    100%{
+
+        transform:
+            translateY(0px)
+            rotate(-1deg);
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   SPOTLIGHT ANIMATION
+========================================================== */
+
+@keyframes spotlightPulse{
+
+    0%{
+
+        transform:scale(1);
+        opacity:.92;
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+        opacity:.92;
+
+    }
+
+}
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+/* ---------- Large Laptop ---------- */
+
+@media (max-width:1300px){
+
+    .hero{
+        gap:60px;
+    }
+
+    .hero h1{
+        font-size:clamp(3.6rem,6vw,5.5rem);
+    }
+
+    .dessert-stage{
+        width:480px;
+        height:480px;
+    }
+
+    .dessert{
+        width:380px;
+    }
+
+    .spotlight{
+        width:480px;
+        height:480px;
+    }
+
+}
+
+
+/* ---------- Laptop ---------- */
+
+@media (max-width:1100px){
+
+    .hero{
+
+        grid-template-columns:1fr;
+
+        text-align:center;
+
+        gap:60px;
+
+        padding:
+            130px
+            clamp(24px,5vw,40px)
+            80px;
+
+    }
+
+    .hero-left{
+
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+
+    }
+
+    .hero-tag::before{
+        display:none;
+    }
+
+    .hero-description{
+
+        max-width:650px;
+
+    }
+
+    .hero-buttons{
+
+        justify-content:center;
+
+    }
+
+    .hero-right{
+
+        min-height:500px;
+
+    }
+
+    .dessert-stage{
+
+        width:440px;
+        height:440px;
+
+    }
+
+    .dessert{
+
+        width:360px;
+
+    }
+
+    .spotlight{
+
+        width:420px;
+        height:420px;
+
+    }
+
+}
+
+
+/* ---------- Tablet ---------- */
+
+@media (max-width:768px){
+
+    .hero{
+
+        padding:
+            100px
+            24px
+            60px;
+
+        gap:50px;
+
+    }
+
+    .hero h1{
+
+        font-size:3.5rem;
+
+        line-height:1;
+
+    }
+
+    .hero-description{
+
+        font-size:1rem;
+
+        line-height:1.8;
+
+    }
+
+    .hero-buttons{
+
+        width:100%;
+
+        gap:16px;
+
+    }
+
+    .primary,
+    .secondary{
+
+        width:100%;
+
+    }
+
+    .hero-right{
+
+        min-height:420px;
+
+    }
+
+    .dessert-stage{
+
+        width:340px;
+        height:340px;
+
+    }
+
+    .dessert{
+
+        width:280px;
+
+    }
+
+    .spotlight{
+
+        width:340px;
+        height:340px;
+
+        filter:blur(40px);
+
+    }
+
+}
+
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:480px){
+
+    .hero{
+
+        padding:
+            110px
+            20px
+            50px;
+
+    }
+
+    .hero h1{
+
+        font-size:2.8rem;
+
+        letter-spacing:-1px;
+
+    }
+
+    .hero-tag{
+
+        font-size:.75rem;
+
+        letter-spacing:3px;
+
+    }
+
+    .hero-description{
+
+        font-size:.95rem;
+
+        line-height:1.8;
+
+    }
+
+    .hero-buttons{
+
+        margin-top:30px;
+
+    }
+
+    .primary,
+    .secondary{
+
+        padding:16px;
+
+        font-size:.92rem;
+
+    }
+
+    .hero-right{
+
+        min-height:330px;
+
+    }
+
+    .dessert-stage{
+
+        width:260px;
+        height:260px;
+
+    }
+
+    .dessert{
+
+        width:215px;
+
+    }
+
+    .dessert::before{
+
+        inset:16%;
+
+    }
+
+    .spotlight{
+
+        width:270px;
+        height:270px;
+
+        filter:blur(30px);
+
+    }
+
+}
+
+
+/* ==========================================================
+   ACCESSIBILITY
+========================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}

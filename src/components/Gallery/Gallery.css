@@ -1,0 +1,486 @@
+ /* ==========================================================
+   GALLERY SECTION
+========================================================== */
+
+.gallery{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:150px clamp(24px,6vw,80px);
+
+    background:
+    linear-gradient(
+        180deg,
+        #fffaf6 0%,
+        #fdf5ed 100%
+    );
+
+}
+
+
+/* ==========================================================
+   BACKGROUND GLOW
+========================================================== */
+
+.gallery::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:-200px;
+    left:-150px;
+
+    width:500px;
+    height:500px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,220,180,.28),
+        transparent 72%
+    );
+
+    filter:blur(60px);
+
+}
+
+
+.gallery::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:-150px;
+    bottom:-180px;
+
+    width:420px;
+    height:420px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,235,210,.25),
+        transparent 72%
+    );
+
+    filter:blur(55px);
+
+}
+
+
+/* ==========================================================
+   HEADING
+========================================================== */
+
+
+.gallery .section-tag{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+
+}
+
+
+.gallery h2{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:clamp(3rem,5vw,4.5rem);
+
+    color:var(--dark);
+
+    margin:18px 0 70px;
+
+    line-height:1;
+
+}
+
+
+.gallery h2::after{
+
+    content:"";
+
+    display:block;
+
+    width:90px;
+
+    height:3px;
+
+    margin:24px auto 0;
+
+    border-radius:50px;
+
+    background:var(--primary);
+
+}
+
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.gallery-grid{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:1250px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:32px;
+
+}
+ /* ==========================================================
+   GALLERY CARDS
+========================================================== */
+
+
+.gallery-card{
+
+    position:relative;
+
+    height:380px;
+
+    overflow:hidden;
+
+    border-radius:32px;
+
+    cursor:pointer;
+
+    background:#fff;
+
+    box-shadow:
+        0 20px 45px rgba(0,0,0,.08);
+
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
+
+}
+
+
+
+/* image */
+
+.gallery-card img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:
+        transform .7s ease,
+        filter .5s ease;
+
+}
+
+
+
+/* dark cinematic layer */
+
+.gallery-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        180deg,
+        transparent 35%,
+        rgba(20,15,10,.65)
+    );
+
+    opacity:.5;
+
+    transition:.45s ease;
+
+}
+
+
+
+/* hover movement */
+
+.gallery-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:
+        0 35px 80px rgba(0,0,0,.15);
+
+}
+
+
+
+.gallery-card:hover img{
+
+    transform:scale(1.1);
+
+    filter:saturate(1.1);
+
+}
+
+
+
+.gallery-card:hover::after{
+
+    opacity:.85;
+
+}
+
+
+
+/* ==========================================================
+   OVERLAY CONTENT
+========================================================== */
+
+
+.gallery-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:2;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    padding:32px;
+
+}
+
+
+
+.gallery-overlay h3{
+
+    color:white;
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:2rem;
+
+    letter-spacing:.5px;
+
+    transform:translateY(20px);
+
+    opacity:0;
+
+    transition:.45s ease;
+
+}
+
+
+
+.gallery-card:hover .gallery-overlay h3{
+
+    transform:translateY(0);
+
+    opacity:1;
+
+}
+
+
+
+/* ==========================================================
+   IMAGE VARIATION
+========================================================== */
+
+
+.gallery-card:nth-child(1){
+
+    grid-row:span 1;
+
+}
+
+
+.gallery-card:nth-child(4){
+
+    position:relative;
+
+}
+/* ==========================================================
+   TABLET
+========================================================== */
+
+@media(max-width:1024px){
+
+    .gallery{
+
+        padding:110px 40px;
+
+    }
+
+
+    .gallery h2{
+
+        font-size:3.2rem;
+
+        margin-bottom:55px;
+
+    }
+
+
+    .gallery-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:26px;
+
+    }
+
+
+    .gallery-card{
+
+        height:330px;
+
+        border-radius:28px;
+
+    }
+
+
+    .gallery-overlay{
+
+        padding:25px;
+
+    }
+
+
+    .gallery-overlay h3{
+
+        font-size:1.7rem;
+
+    }
+
+}
+
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media(max-width:768px){
+
+
+    .gallery{
+
+        padding:90px 20px;
+
+    }
+
+
+
+    .gallery h2{
+
+        font-size:2.6rem;
+
+        margin-bottom:45px;
+
+    }
+
+
+
+    .gallery-grid{
+
+        grid-template-columns:1fr;
+
+        gap:22px;
+
+    }
+
+
+
+    .gallery-card{
+
+        height:300px;
+
+        border-radius:24px;
+
+    }
+
+
+
+    .gallery-overlay{
+
+        padding:22px;
+
+    }
+
+
+
+    .gallery-overlay h3{
+
+        font-size:1.5rem;
+
+        opacity:1;
+
+        transform:none;
+
+    }
+
+
+
+}
+
+
+
+/* ==========================================================
+   SMALL PHONES
+========================================================== */
+
+@media(max-width:420px){
+
+
+    .gallery{
+
+        padding:80px 16px;
+
+    }
+
+
+    .gallery-card{
+
+        height:260px;
+
+        border-radius:20px;
+
+    }
+
+
+    .gallery-overlay h3{
+
+        font-size:.95rem;
+
+    }
+
+
+}

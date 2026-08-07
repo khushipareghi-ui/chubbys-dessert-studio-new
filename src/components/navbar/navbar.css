@@ -1,0 +1,428 @@
+.navbar{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+
+    height:82px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+
+    padding:0 clamp(25px,5vw,80px);
+
+
+    background:rgba(250,246,242,0.82);
+
+    backdrop-filter:blur(18px);
+
+
+    border-bottom:1px solid rgba(0,0,0,.04);
+
+
+    z-index:1000;
+
+}
+
+
+
+/* =========================
+LOGO
+========================= */
+
+
+.logo{
+
+    display:flex;
+
+    flex-direction:column;
+
+    cursor:pointer;
+
+}
+
+
+
+.logo h2{
+
+    font-family:"Cormorant Garamond",serif;
+
+    font-size:2.9rem;
+
+    font-weight:600;
+
+    color:var(--primary);
+
+    line-height:.8;
+
+    letter-spacing:-1px;
+
+}
+
+
+
+.logo span{
+
+    margin-top:8px;
+
+    font-size:.72rem;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:var(--text);
+
+}
+
+
+
+/* =========================
+NAV LINKS
+========================= */
+
+
+.nav-links{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:42px;
+
+    list-style:none;
+
+}
+
+
+
+.nav-links li{
+
+    position:relative;
+
+}
+
+
+
+.nav-links a{
+
+    text-decoration:none;
+
+    color:var(--dark);
+
+    font-weight:500;
+
+    font-size:.95rem;
+
+    transition:.3s ease;
+
+}
+
+
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary);
+
+    transition:.3s ease;
+
+}
+
+
+
+.nav-links a:hover{
+
+    color:var(--primary);
+
+}
+
+
+
+.nav-links a:hover::after{
+
+    width:100%;
+
+}
+
+
+
+/* =========================
+BUTTON
+========================= */
+
+
+.reserve-btn{
+
+    padding:15px 32px;
+
+
+    border-radius:50px;
+
+
+    background:var(--primary);
+
+    color:white;
+
+
+    font-size:.95rem;
+
+    font-weight:500;
+
+
+    border:none;
+
+    cursor:pointer;
+
+
+    transition:.35s ease;
+
+
+    box-shadow:0 12px 25px rgba(165,31,45,.18);
+
+}
+
+
+
+.reserve-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 18px 35px rgba(165,31,45,.28);
+
+}
+
+
+
+/* =========================
+HAMBURGER
+========================= */
+
+
+.menu-icon{
+
+    display:none;
+
+    background:none;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+
+
+.menu-icon span{
+
+    display:block;
+
+    width:28px;
+
+    height:2px;
+
+
+    background:var(--primary);
+
+    margin:6px;
+
+
+    transition:.35s ease;
+
+}
+
+
+
+.menu-icon.active span:nth-child(1){
+
+    transform:translateY(8px) rotate(45deg);
+
+}
+
+
+
+.menu-icon.active span:nth-child(2){
+
+    opacity:0;
+
+}
+
+
+
+.menu-icon.active span:nth-child(3){
+
+    transform:translateY(-8px) rotate(-45deg);
+
+}
+
+
+
+
+
+/* =========================
+TABLET
+========================= */
+
+
+@media(max-width:1100px){
+
+
+.navbar{
+
+    padding:0 40px;
+
+}
+
+
+
+.nav-links{
+
+    gap:25px;
+
+}
+
+
+
+.reserve-btn{
+
+    padding:13px 24px;
+
+}
+
+
+}
+
+
+
+
+
+/* =========================
+MOBILE
+========================= */
+
+
+@media(max-width:768px){
+
+
+.navbar{
+
+    height:75px;
+
+    padding:0 22px;
+
+}
+
+
+
+.logo h2{
+
+    font-size:2.35rem;
+
+}
+
+
+
+.logo span{
+
+    font-size:.62rem;
+
+    letter-spacing:2px;
+
+}
+
+
+
+.menu-icon{
+
+    display:block;
+
+}
+
+
+
+nav{
+
+    position:absolute;
+
+
+    top:75px;
+
+    left:0;
+
+
+    width:100%;
+
+
+    background:rgba(250,246,242,.96);
+
+
+    backdrop-filter:blur(20px);
+
+
+    padding:35px 0;
+
+
+    transform:translateY(-120%);
+
+
+    transition:.45s ease;
+
+
+    box-shadow:0 20px 40px rgba(0,0,0,.08);
+
+}
+
+
+
+nav.open{
+
+    transform:translateY(0);
+
+}
+
+
+
+.nav-links{
+
+    flex-direction:column;
+
+    gap:28px;
+
+}
+
+
+
+.nav-links a{
+
+    font-size:1.1rem;
+
+}
+
+
+
+.reserve-btn{
+
+    display:none;
+
+}
+
+
+}

@@ -1,0 +1,54 @@
+.notfound{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+
+    background:
+    radial-gradient(circle,#ffe8e8 0%,transparent 30%),
+    linear-gradient(#fff9f5,#faf6f2);
+}
+
+.notfound-content{
+    max-width:650px;
+}
+
+.cookie-icon{
+    font-size:6rem;
+    color:#A51F2D;
+    margin-bottom:25px;
+}
+
+.notfound h1{
+    font-size:7rem;
+    font-family:"Cormorant Garamond",serif;
+    color:#A51F2D;
+}
+
+.notfound h2{
+    margin:20px 0;
+    font-size:2rem;
+    font-family:"Cormorant Garamond",serif;
+}
+
+.notfound p{
+    color:#666;
+    line-height:30px;
+    margin-bottom:40px;
+}
+
+.notfound button{
+    background:#A51F2D;
+    color:white;
+    padding:18px 40px;
+    border-radius:50px;
+    font-size:16px;
+    transition:.3s;
+}
+
+.notfound button:hover{
+    transform:translateY(-4px);
+    box-shadow:0 20px 40px rgba(165,31,45,.25);
+}

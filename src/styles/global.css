@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root{
+  --primary:#A51F2D;
+  --cream:#FAF6F2;
+  --beige:#F3E5D7;
+  --dark:#2B211E;
+  --text:#555555;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'Poppins',sans-serif;
+  overflow-x:hidden;
+}
+
+a{
+  text-decoration:none;
+  color:inherit;
+}
+
+button{
+  font-family:inherit;
+  border:none;
+  cursor:pointer;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+html,
+body,
+#root{
+    width:100%;
+    min-height:100%;
+}
+::selection{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+section{
+position:relative;
+}
