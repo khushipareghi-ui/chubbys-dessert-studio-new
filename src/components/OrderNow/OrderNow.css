@@ -1,0 +1,76 @@
+
+.order-now {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.order-now-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.order-eyebrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.order-now h2 {
+  margin: 12px 0;
+  font-size: 2.5rem;
+}
+
+.order-now p {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  line-height: 1.6;
+}
+
+.order-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.order-button {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.order-button:hover {
+  transform: translateY(-3px);
+}
+
+.zomato {
+  background: #e23744;
+  color: white;
+}
+
+.swiggy {
+  background: #fc8019;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .order-now {
+    padding: 60px 20px;
+  }
+
+  .order-now h2 {
+    font-size: 2rem;
+  }
+
+  .order-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .order-button {
+    width: min(100%, 280px);
+  }
+}
